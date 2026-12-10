@@ -10,6 +10,24 @@
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
+      <div class="auth-panel">
+        <form id="login-form" class="login-form">
+          <label>
+            Staff email
+            <input id="login-email" type="email" required autocomplete="username" />
+          </label>
+          <label>
+            Password
+            <input id="login-password" type="password" required autocomplete="current-password" />
+          </label>
+          <button type="submit">Sign in</button>
+        </form>
+        <div id="signed-in-panel" class="hidden">
+          <span>Signed in as <strong id="signed-in-email"></strong></span>
+          <button id="logout-button" type="button">Sign out</button>
+        </div>
+      </div>
+      <p id="auth-message" class="hidden" role="status" aria-live="polite"></p>
     </header>
 
     <main>

@@ -24,6 +24,63 @@ header {
   border-radius: 5px;
 }
 
+header .auth-panel {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.login-form {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.login-form label,
+.role-form label {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.login-form input,
+.role-form input,
+.role-form select {
+  min-width: 180px;
+  padding: 9px;
+  border: 1px solid #c5cae9;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+#signed-in-panel {
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+#signed-in-panel:not(.hidden) {
+  display: flex;
+}
+
+.auth-message {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.auth-message.error {
+  color: #ffccd2;
+}
+
+.auth-message.success {
+  color: #dcedc8;
+}
+
 header h1 {
   margin-bottom: 10px;
 }
@@ -111,18 +168,15 @@ section h3 {
 }
 
 .delete-btn {
-  background: none;
-  border: none;
-  color: #c62828;
+  background-color: #c62828;
   cursor: pointer;
-  font-size: 14px;
-  padding: 2px 5px;
-  transition: all 0.2s;
+  font-size: 13px;
+  padding: 5px 8px;
   border-radius: 3px;
 }
 
 .delete-btn:hover {
-  background-color: #ffebee;
+  background-color: #a51f1f;
 }
 
 .participants-section p {
@@ -192,9 +246,87 @@ button:hover {
   display: none;
 }
 
+.role-management {
+  margin-top: 16px;
+  padding: 0;
+  width: auto;
+  max-width: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.role-management-panel {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #c5cae9;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.role-management-panel h5 {
+  margin-bottom: 8px;
+  color: #1a237e;
+}
+
+.role-list {
+  list-style: none;
+  margin-bottom: 12px;
+}
+
+.role-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+  overflow-wrap: anywhere;
+}
+
+.remove-role-btn {
+  flex: 0 0 auto;
+  background: #c62828;
+  font-size: 13px;
+  padding: 5px 8px;
+}
+
+.remove-role-btn:hover {
+  background: #a51f1f;
+}
+
+.role-form {
+  display: grid;
+  gap: 10px;
+}
+
+.role-feedback {
+  margin-top: 8px;
+}
+
+.role-feedback.error {
+  color: #c62828;
+}
+
 footer {
   text-align: center;
   margin-top: 30px;
   padding: 20px;
   color: #666;
+}
+
+@media (max-width: 600px) {
+  header .auth-panel,
+  .login-form {
+    display: grid;
+    justify-items: stretch;
+  }
+
+  .login-form input {
+    width: 100%;
+  }
+
+  #signed-in-panel:not(.hidden) {
+    display: grid;
+    justify-items: center;
+  }
 }
