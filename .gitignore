@@ -41,3 +41,6 @@ __pycache__
 
 # Env files
 .env
+
+# Local authentication accounts and activity roles
+src/auth_data.json
